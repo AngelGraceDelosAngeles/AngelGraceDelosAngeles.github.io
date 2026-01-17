@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/imgs/tabicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sincerely</title>
+  <link rel="stylesheet" href="create-styles.css">
+</head>
+<body>
+  <div class="back">
+    <a href="dashboard.html" class="nav-link">Back</a>
+  </div>
+
+  <div class="container">
+    <h1>SINCERELY</h1>
+    <form id="letter-form">
+      <div class="form-group">
+        <label for="sendDate">Send on:</label>
+        <input type="datetime-local" id="sendDate" name="sendDate" required>
+      </div>
+      <div class="form-group">
+        <label for="email">To:</label>
+        <input type="email" id="email" name="email" placeholder="recipient@example.com" required>
+      </div>
+      <div class="form-group">
+        <textarea id="message" name="message" placeholder="Enter message" required></textarea>
+      </div>
+
+      <div class="bottom-section">
+        <div class="message-group">
+          <label for="signature">Sincerely,</label>
+          <input type="text" id="signature" name="signature" placeholder="Enter your name" required>
+        </div>
+
+        <div class="button-wrapper">
+            <button type="submit" class="send-button">Send</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    document.getElementById('sendDate').min = now.toISOString().slice(0, 16);
+
+    document.getElementById('letter-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const formData = {
+        email: document.getElementById('email').value,
+        message: document.getElementById('message').value,
+        signature: document.getElementById('signature').value,
+        sendDate: document.getElementById('sendDate').value
+      };
+
+      try {
+        const response = await fetch('/api/schedule-letter', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+          alert('Letter scheduled successfully! It will be sent on ' + new Date(formData.sendDate).toLocaleString());
+          window.location.href = '/dashboard.html';
+        } else {
+          const error = await response.text();
+          alert('Error: ' + error);
+        }
+      } catch (err) {
+        alert('Failed to schedule letter. Please try again.');
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>

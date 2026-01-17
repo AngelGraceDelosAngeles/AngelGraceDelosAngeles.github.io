@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="/imgs/tabicon.svg">
+    <title>Sincerely</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Serif 4', serif;
+            background-image: url('imgs/adminbg.png');
+            background-size: cover;
+            background-attachment: fixed;
+            color: #60211A;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 260px;
+            background: #60211A;
+            color: white;
+            padding: 40px 20px;
+            flex-shrink: 0;
+            min-height: 100vh;
+        }
+
+        .sidebar h2 {
+            font-size: 24px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 10px;
+        }
+
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: white;
+            border: 1px solid transparent;
+            text-align: left;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Source Serif 4', serif;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+
+        .nav-btn:hover,
+        .nav-btn.active {
+            border: 1px solid white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .logout-btn {
+            margin-top: 50px;
+            opacity: 0.7;
+        }
+
+        .content {
+            flex: 1;
+            padding: 60px;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #60211A;
+            border-bottom: 2px solid #60211A;
+            padding-bottom: 10px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-left: 4px solid #60211A;
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            color: #60211A;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background: #60211A;
+            color: white;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(96, 33, 26, 0.1);
+        }
+
+        tr:hover {
+            background: rgba(96, 33, 26, 0.05);
+        }
+
+        .delete-btn {
+            background: #7C2221;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-family: 'Source Serif 4', serif;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #60211A;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-sent {
+            background: #4caf50;
+            color: white;
+        }
+
+        .status-pending {
+            background: #ff9800;
+            color: white;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #60211A;
+            font-size: 18px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+            background: white;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Source Serif 4', serif;
+            font-size: 16px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #60211A;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>Sincerely Admin</h2>
+        <button class="nav-btn active" data-section="overview">Dashboard Overview</button>
+        <button class="nav-btn" data-section="users">Manage Users</button>
+        <button class="nav-btn" data-section="letters">View Letters</button>
+        <button class="nav-btn logout-btn" id="logoutBtn">Logout</button>
+    </aside>
+
+    <main class="content">
+        <section id="overview-section">
+            <h1>Dashboard Overview</h1>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Users</h3>
+                    <div class="number" id="totalUsers">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Letters</h3>
+                    <div class="number" id="totalLetters">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Letters</h3>
+                    <div class="number" id="pendingLetters">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Sent Letters</h3>
+                    <div class="number" id="sentLetters">0</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="users-section" class="hidden">
+            <h1>User Management</h1>
+            <div class="search-box">
+                <input type="text" id="userSearch" placeholder="Search users by username or email...">
+            </div>
+            <div id="usersContent">
+                <div class="loading">Loading users...</div>
+            </div>
+        </section>
+
+        <section id="letters-section" class="hidden">
+            <h1>All Scheduled Letters</h1>
+            <div class="search-box">
+                <input type="text" id="letterSearch" placeholder="Search letters by recipient email...">
+            </div>
+            <div id="lettersContent">
+                <div class="loading">Loading letters...</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let allUsers = [];
+        let allLetters = [];
+
+        window.addEventListener('load', async () => {
+            await loadDashboard();
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout?')) {
+                window.location.href = '/auth/logout';
+            }
+        });
+
+        document.querySelectorAll('.nav-btn[data-section]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const section = btn.dataset.section;
+                
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('main section').forEach(s => s.classList.add('hidden'));
+                document.getElementById(section + '-section').classList.remove('hidden');
+
+                if (section === 'users') loadUsers();
+                if (section === 'letters') loadLetters();
+            });
+        });
+
+        async function loadDashboard() {
+            try {
+                const [usersRes, lettersRes] = await Promise.all([
+                    fetch('/api/admin/users'),
+                    fetch('/api/admin/letters')
+                ]);
+
+                if (!usersRes.ok || !lettersRes.ok) {
+                    window.location.href = '/adminlogin.html';
+                    return;
+                }
+
+                allUsers = await usersRes.json();
+                allLetters = await lettersRes.json();
+
+                document.getElementById('totalUsers').textContent = allUsers.length;
+                document.getElementById('totalLetters').textContent = allLetters.length;
+                document.getElementById('pendingLetters').textContent = 
+                    allLetters.filter(l => !l.isSent).length;
+                document.getElementById('sentLetters').textContent = 
+                    allLetters.filter(l => l.isSent).length;
+
+            } catch (err) {
+                console.error('Error loading dashboard:', err);
+                alert('Failed to load dashboard data');
+            }
+        }
+
+        document.getElementById('userSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredUsers = allUsers.filter(u => 
+                u.username.toLowerCase().includes(searchTerm) ||
+                u.email.toLowerCase().includes(searchTerm)
+            );
+            renderUsers(filteredUsers);
+        });
+
+        document.getElementById('letterSearch').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredLetters = allLetters.filter(l => 
+                l.recipientEmail.toLowerCase().includes(searchTerm)
+            );
+            renderLetters(filteredLetters);
+        });
+
+        async function loadUsers() {
+            const container = document.getElementById('usersContent');
+            container.innerHTML = '<div class="loading">Loading users...</div>';
+
+            try {
+                const response = await fetch('/api/admin/users');
+                if (!response.ok) {
+                    window.location.href = '/adminlogin.html';
+                    return;
+                }
+                allUsers = await response.json();
+                renderUsers(allUsers);
+            } catch (err) {
+                container.innerHTML = '<div class="empty-state"><p>Failed to load users</p></div>';
+            }
+        }
+
+        function renderUsers(users) {
+            const container = document.getElementById('usersContent');
+
+            if (users.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No users found</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${users.map(u => `
+                            <tr>
+                                <td>${escapeHtml(u.username)}</td>
+                                <td>${escapeHtml(u.email)}</td>
+                                <td>
+                                    <button class="delete-btn" onclick="deleteUser('${u._id}', '${escapeHtml(u.username)}')">
+                                        Delete User
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        async function loadLetters() {
+            const container = document.getElementById('lettersContent');
+            container.innerHTML = '<div class="loading">Loading letters...</div>';
+
+            try {
+                const response = await fetch('/api/admin/letters');
+                if (!response.ok) {
+                    window.location.href = '/adminlogin.html';
+                    return;
+                }
+                allLetters = await response.json();
+                renderLetters(allLetters);
+            } catch (err) {
+                container.innerHTML = '<div class="empty-state"><p>Failed to load letters</p></div>';
+            }
+        }
+
+        function renderLetters(letters) {
+            const container = document.getElementById('lettersContent');
+
+            if (letters.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>No letters found</p></div>';
+                return;
+            }
+
+            container.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Recipient Email</th>
+                            <th>Send Date</th>
+                            <th>Status</th>
+                            <th>Message</th>
+                            <th>Signature</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${letters.map(l => `
+                            <tr>
+                                <td>${escapeHtml(l.recipientEmail)}</td>
+                                <td>${new Date(l.sendDate).toLocaleString()}</td>
+                                <td>
+                                    <span class="status-badge ${l.isSent ? 'status-sent' : 'status-pending'}">
+                                        ${l.isSent ? 'Sent' : 'Pending'}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="delete-btn" style="background: #3f51b5;" onclick="showLetterMessage('${escapeHtml(l.message).replace(/'/g, "\\'")}', '${escapeHtml(l.signature)}')">
+                                        View Full
+                                    </button>
+                                </td>
+                                <td>${escapeHtml(l.signature)}</td>
+                                <td>
+                                    <button class="delete-btn" onclick="deleteLetter('${l._id}', '${escapeHtml(l.recipientEmail)}')">
+                                        Delete
+                                    </button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function showLetterMessage(message, signature) {
+            alert(`Letter Message:\n\n${message}\n\nSincerely,\n${signature}`);
+        }
+
+        async function deleteLetter(letterId, recipientEmail) {
+            if (!confirm(`Are you sure you want to delete the letter to "${recipientEmail}"?\n\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/letters/${letterId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    alert(`Letter to "${recipientEmail}" has been successfully deleted.`);
+                    loadLetters();
+                    loadDashboard();
+                } else {
+                    alert('Failed to delete letter. Please try again.');
+                }
+            } catch (err) {
+                console.error('Error deleting letter:', err);
+                alert('Network error. Please check your connection and try again.');
+            }
+        }
+
+        async function deleteUser(userId, username) {
+            if (!confirm(`Are you sure you want to delete user "${username}"?\n\nThis will permanently delete:\n• The user account\n• All letters sent by this user\n• All letters sent to this user's email\n\nThis action cannot be undone.`)) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/users/${userId}`, {
+                    method: 'DELETE'
+                });
+
+                if (response.ok) {
+                    alert(`User "${username}" has been successfully deleted.`);
+                    loadUsers();
+                    loadDashboard();
+                } else {
+                    alert('Failed to delete user. Please try again.');
+                }
+            } catch (err) {
+                console.error('Error deleting user:', err);
+                alert('Network error. Please check your connection and try again.');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

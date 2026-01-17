@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
+
+body {
+  font-family: "Source Serif 4", serif;
+  background-image: url('/imgs/createbg.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.back {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 36px;
+  color: #60211A;
+  font-weight: bold;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #732020;
+  font-size: 1.9rem;
+  font-weight: 500;
+  position: relative;
+  padding-bottom: 10px;
+  transition: color 0.2s ease;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 3px;
+  background-color: #7C2221;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px;
+  border-radius: 8px;
+}
+
+h1 {
+  text-align: center;
+  color: #60211A;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  font-size: 8em;
+}
+
+.form-group {
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  color: #60211A;
+  font-weight: 500;
+  font-size: 35px;
+}
+
+input[type="email"],
+textarea,
+.message-group input[type="text"] {
+  background-color: #ebdbcc;
+  border: none;
+  border-radius: 6px;
+  font-size: 35px;
+  padding: 12px;
+  color: #60211A;
+  font-family: 'Caveat', cursive;
+}
+input[type="email"] {
+  width: 50%;
+}
+input[type="email"]::placeholder,
+textarea::placeholder,
+.message-group input[type="text"]::placeholder {
+  color: #60211A;
+  opacity: 1;
+}
+input[type="email"]:focus,
+textarea:focus,
+.message-group input[type="text"]:focus {
+  outline: none;
+  border: none;
+  background-color: #ebdbcc;
+}
+
+textarea {
+  width: 100%;
+  height: 500px;
+  resize: none;
+  line-height: 1.5;
+}
+
+.bottom-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: 30px;
+}
+
+.message-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  margin-bottom: 10px;
+}
+.message-group label {
+  text-align: right;
+  color: #60211A;
+}
+.message-group input[type="text"] {
+  width: 250px;
+  text-align: right;
+}
+
+.image-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.image-container img {
+  max-width: 100px;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 20px;
+}
+
+.button-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 5%;
+}
+
+.send-button {
+  background-color: #60211A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 35px;
+  padding: 15px 60px;
+  font-family: "Source Serif 4", serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.send-button:hover {
+  background-color: #7d2b22;
+}
+.send-button:active {
+  background-color: #4a1812;
+}

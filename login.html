@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/imgs/tabicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sincerely</title>
+  <link rel="stylesheet" href="login-styles.css">
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="back">
+      <a href="index.html" class="nav-link">Back</a>
+    </div>
+    <img src="/imgs/logoicon.png" alt="Logo" class="logo">
+  </nav>
+
+  <div class="imgcontainer">
+    <div class="imgsection">
+      <h1 class="imglogin">LOG IN</h1>
+      <img src="/imgs/envelope.png" alt="login img">
+      
+      <div class="adminaccess">
+          <a href="adminlogin.html" class="adminlink">Admin Portal</a>
+      </div>
+    </div>
+
+    <section class="formsection">
+      <form action="/auth/login" method="POST">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="Enter your email" required>
+        
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter your password" required>
+        
+        <button type="submit" class="btn">Log In</button>
+      </form>
+    </section>
+
+    <div class="signup">
+      <a href="signup.html">SIGN UP?</a>
+    </div>
+  </div>
+</body>
+</html>
